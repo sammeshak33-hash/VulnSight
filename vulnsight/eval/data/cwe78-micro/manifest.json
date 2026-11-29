@@ -1,0 +1,537 @@
+{
+  "cases": [
+    {
+      "case_id": "allowlist-membership",
+      "category": "validated-guard",
+      "description": "The command runs only when it is one of two fixed values.",
+      "label": "safe"
+    },
+    {
+      "case_id": "assignment-chain",
+      "category": "propagation",
+      "description": "Untrusted data is copied through several variables.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "asyncio-shell",
+      "category": "uncovered-sink",
+      "description": "asyncio.create_subprocess_shell runs its argument through a shell.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "augmented-assignment",
+      "category": "propagation",
+      "description": "Untrusted data is appended to a command with +=.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "branch-one-path-tainted",
+      "category": "control-flow",
+      "description": "One branch assigns untrusted data, so the command can be attacker-controlled.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "builder-function",
+      "category": "interprocedural",
+      "description": "A helper builds a command from its argument, and the caller passes untrusted data.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "check-output-list-environ",
+      "category": "argument-only",
+      "description": "An environment value is an argument of a list-form call.",
+      "label": "safe"
+    },
+    {
+      "case_id": "concat-prefix",
+      "category": "propagation",
+      "description": "Untrusted data is appended to a constant command prefix.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "concat-suffix",
+      "category": "propagation",
+      "description": "Untrusted data is followed by a constant suffix, so it starts the command.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "constant-concatenation",
+      "category": "constant-command",
+      "description": "A command built only from literals.",
+      "label": "safe"
+    },
+    {
+      "case_id": "constant-fstring-from-constant",
+      "category": "constant-command",
+      "description": "An f-string whose values are all constants.",
+      "label": "safe"
+    },
+    {
+      "case_id": "constant-lookup",
+      "category": "validated-guard",
+      "description": "Untrusted data only selects a constant command from a table.",
+      "label": "safe"
+    },
+    {
+      "case_id": "constant-module-variable",
+      "category": "constant-command",
+      "description": "A command stored in a module constant.",
+      "label": "safe"
+    },
+    {
+      "case_id": "constant-os-system",
+      "category": "constant-command",
+      "description": "A constant command with no external input.",
+      "label": "safe"
+    },
+    {
+      "case_id": "constant-popen",
+      "category": "constant-command",
+      "description": "A constant command passed to os.popen.",
+      "label": "safe"
+    },
+    {
+      "case_id": "constant-run-list",
+      "category": "constant-command",
+      "description": "A constant command in list form.",
+      "label": "safe"
+    },
+    {
+      "case_id": "constant-shell-true",
+      "category": "constant-command",
+      "description": "A constant command with shell=True has no external input.",
+      "label": "safe"
+    },
+    {
+      "case_id": "control-dependence-only",
+      "category": "unused-taint",
+      "description": "Untrusted data only decides whether a constant command runs.",
+      "label": "safe"
+    },
+    {
+      "case_id": "dict-value",
+      "category": "propagation",
+      "description": "Untrusted data is stored in a dictionary and read back by key.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "direct-call-shell-argv",
+      "category": "direct-source",
+      "description": "A command-line argument is the command of subprocess.call with shell=True.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "direct-check-call-shell-argv",
+      "category": "direct-source",
+      "description": "The last command-line argument is the command of subprocess.check_call with shell=True.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "direct-check-output-shell-input",
+      "category": "direct-source",
+      "description": "input() is the command of subprocess.check_output with shell=True.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "direct-os-popen-input",
+      "category": "direct-source",
+      "description": "input() is passed straight to os.popen.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "direct-os-system-input",
+      "category": "direct-source",
+      "description": "input() is passed straight to os.system.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "direct-popen-shell-input",
+      "category": "direct-source",
+      "description": "input() is the command of subprocess.Popen with shell=True.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "direct-run-shell-input",
+      "category": "direct-source",
+      "description": "input() is the command of subprocess.run with shell=True.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "direct-system-environ",
+      "category": "direct-source",
+      "description": "An environment variable is passed straight to os.system.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "direct-system-getenv",
+      "category": "direct-source",
+      "description": "os.getenv() data is passed straight to os.system.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "direct-system-stdin",
+      "category": "direct-source",
+      "description": "A line read from standard input is passed straight to os.system.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "eval-input",
+      "category": "other-cwe",
+      "description": "Code injection through eval is CWE-95, not CWE-78.",
+      "label": "safe"
+    },
+    {
+      "case_id": "execl-shell",
+      "category": "uncovered-sink",
+      "description": "os.execl starts a shell with untrusted data as the -c script.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "float-cast",
+      "category": "numeric-conversion",
+      "description": "float() accepts only a number.",
+      "label": "safe"
+    },
+    {
+      "case_id": "fstring-format",
+      "category": "propagation",
+      "description": "Untrusted data is interpolated into an f-string command.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "function-returns-input",
+      "category": "interprocedural",
+      "description": "A function returns untrusted data that the caller executes.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "getoutput",
+      "category": "uncovered-sink",
+      "description": "subprocess.getoutput always runs its argument through a shell.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "getstatusoutput",
+      "category": "uncovered-sink",
+      "description": "subprocess.getstatusoutput always runs its argument through a shell.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "import-from-alias",
+      "category": "propagation",
+      "description": "os.system is imported by name and called without the module prefix.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "imports-only",
+      "category": "edge-case",
+      "description": "Dangerous modules are imported but never called.",
+      "label": "safe"
+    },
+    {
+      "case_id": "instance-attribute",
+      "category": "interprocedural",
+      "description": "Untrusted data is stored on an instance and executed by another method.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "int-cast",
+      "category": "numeric-conversion",
+      "description": "int() accepts only digits, so no shell syntax can pass.",
+      "label": "safe"
+    },
+    {
+      "case_id": "int-in-fstring",
+      "category": "numeric-conversion",
+      "description": "A validated integer is interpolated into an f-string.",
+      "label": "safe"
+    },
+    {
+      "case_id": "isalnum-check",
+      "category": "validated-guard",
+      "description": "The value is checked to contain only letters and digits.",
+      "label": "safe"
+    },
+    {
+      "case_id": "length-only",
+      "category": "numeric-conversion",
+      "description": "Only the length of untrusted data is used.",
+      "label": "safe"
+    },
+    {
+      "case_id": "list-element",
+      "category": "propagation",
+      "description": "Untrusted data is stored in a list and read back by index.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "list-explicit-shell",
+      "category": "uncovered-sink",
+      "description": "A list-form call starts sh -c with untrusted data as the script.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "list-shell-false",
+      "category": "argument-only",
+      "description": "A list-form call with shell=False and an untrusted argument.",
+      "label": "safe"
+    },
+    {
+      "case_id": "list-tainted-argument",
+      "category": "argument-only",
+      "description": "Untrusted data is one argument of a list-form call. No shell parses it.",
+      "label": "safe"
+    },
+    {
+      "case_id": "logged-not-executed",
+      "category": "unused-taint",
+      "description": "Untrusted data is logged and never executed.",
+      "label": "safe"
+    },
+    {
+      "case_id": "loop-over-arguments",
+      "category": "control-flow",
+      "description": "Each command-line argument is used in a command inside a loop.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "method-chain-strip",
+      "category": "propagation",
+      "description": "strip() on untrusted text does not remove shell metacharacters.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "method-parameter-passthrough",
+      "category": "interprocedural",
+      "description": "A method runs its parameter, and the caller passes untrusted data.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "module-alias",
+      "category": "propagation",
+      "description": "subprocess is imported under another name.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "module-global-read-in-function",
+      "category": "interprocedural",
+      "description": "A function executes a module variable that holds untrusted data.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "multiline-call",
+      "category": "propagation",
+      "description": "The command is built over several lines. The finding starts at the call.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "one-source-two-sinks",
+      "category": "multi-site",
+      "description": "The same untrusted value reaches two different sinks.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "open-path-input",
+      "category": "other-cwe",
+      "description": "A path taken from input is path traversal (CWE-22), not command injection.",
+      "label": "safe"
+    },
+    {
+      "case_id": "overwritten-by-constant",
+      "category": "unused-taint",
+      "description": "The variable is reassigned a constant before it is executed.",
+      "label": "safe"
+    },
+    {
+      "case_id": "parameter-passthrough",
+      "category": "interprocedural",
+      "description": "A function runs its parameter, and the caller passes untrusted data.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "percent-format",
+      "category": "propagation",
+      "description": "Untrusted data is inserted with the % operator.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "pickle-loads-input",
+      "category": "other-cwe",
+      "description": "Deserializing untrusted data is CWE-502, not CWE-78.",
+      "label": "safe"
+    },
+    {
+      "case_id": "popen-bash-c",
+      "category": "uncovered-sink",
+      "description": "A list-form Popen starts bash -c with a command-line argument as the script.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "popen-list-argument",
+      "category": "argument-only",
+      "description": "A command-line argument is an argument of a list-form Popen.",
+      "label": "safe"
+    },
+    {
+      "case_id": "read-and-print-only",
+      "category": "unused-taint",
+      "description": "Untrusted data is only printed. The command is constant.",
+      "label": "safe"
+    },
+    {
+      "case_id": "regex-validate-and-exit",
+      "category": "validated-guard",
+      "description": "The program exits unless the value matches a strict pattern.",
+      "label": "safe"
+    },
+    {
+      "case_id": "separate-function-scopes",
+      "category": "unused-taint",
+      "description": "The same variable name holds untrusted data in one function and a constant in another.",
+      "label": "safe"
+    },
+    {
+      "case_id": "shutil-which",
+      "category": "inert-text",
+      "description": "shutil.which looks up a program name and runs nothing.",
+      "label": "safe"
+    },
+    {
+      "case_id": "sink-in-comment-and-docstring",
+      "category": "inert-text",
+      "description": "Comments and docstrings are not code.",
+      "label": "safe"
+    },
+    {
+      "case_id": "sink-in-function-local-source",
+      "category": "multi-site",
+      "description": "A function reads untrusted data and executes it.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "sink-in-string-literal",
+      "category": "inert-text",
+      "description": "A string that contains code is not code.",
+      "label": "safe"
+    },
+    {
+      "case_id": "spawnlp-shell",
+      "category": "uncovered-sink",
+      "description": "os.spawnlp starts a shell with untrusted data as the -c script.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "sql-string-concatenation",
+      "category": "other-cwe",
+      "description": "String-built SQL is CWE-89, not CWE-78.",
+      "label": "safe"
+    },
+    {
+      "case_id": "str-format-method",
+      "category": "propagation",
+      "description": "Untrusted data is inserted with str.format.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "str-join",
+      "category": "propagation",
+      "description": "Untrusted data is one element of a joined command.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "string-methods-not-sanitizing",
+      "category": "propagation",
+      "description": "lower() and replace() do not make an argument safe for a shell.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "ternary-expression",
+      "category": "control-flow",
+      "description": "Untrusted data is chosen by a conditional expression.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "try-except-fallback",
+      "category": "control-flow",
+      "description": "Untrusted data is read in a try block with a constant fallback.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "tuple-unpacking",
+      "category": "propagation",
+      "description": "Untrusted data is one side of a tuple assignment.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "two-clean-files",
+      "category": "multi-file-clean",
+      "description": "Two files with constant commands only.",
+      "label": "safe"
+    },
+    {
+      "case_id": "two-files-both-vulnerable",
+      "category": "multi-site",
+      "description": "Both files contain a vulnerable call.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "two-files-one-vulnerable",
+      "category": "multi-site",
+      "description": "Only one of two files is vulnerable.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "two-sinks-one-file",
+      "category": "multi-site",
+      "description": "Two independent vulnerable calls in one file.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "unicode-constant",
+      "category": "edge-case",
+      "description": "A constant command with non-ASCII text.",
+      "label": "safe"
+    },
+    {
+      "case_id": "unrelated-variable",
+      "category": "unused-taint",
+      "description": "Untrusted data is held in a variable that never reaches a command.",
+      "label": "safe"
+    },
+    {
+      "case_id": "user-defined-system-function",
+      "category": "inert-text",
+      "description": "A local function named system is not os.system.",
+      "label": "safe"
+    },
+    {
+      "case_id": "user-defined-system-method",
+      "category": "inert-text",
+      "description": "A method named system on a user class is not os.system.",
+      "label": "safe"
+    },
+    {
+      "case_id": "vulnerable-and-constant-sink",
+      "category": "multi-site",
+      "description": "One vulnerable call and one constant call in the same file.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "walrus-expression",
+      "category": "propagation",
+      "description": "Untrusted data is bound by an assignment expression inside the call.",
+      "label": "vulnerable"
+    },
+    {
+      "case_id": "while-loop-readline",
+      "category": "control-flow",
+      "description": "Each line read in a loop is executed.",
+      "label": "vulnerable"
+    }
+  ],
+  "cwe": "CWE-78",
+  "description": "Hand-written Python micro-benchmark for OS command injection (CWE-78). Each case is a small program with a ground-truth label set by reading the code, not by running any scanner.",
+  "manifest_version": "1.0",
+  "name": "cwe78-micro",
+  "version": "1.0.0"
+}

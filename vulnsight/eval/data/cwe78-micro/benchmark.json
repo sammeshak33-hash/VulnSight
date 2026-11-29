@@ -1,0 +1,820 @@
+{
+  "cases": [
+    {
+      "case_id": "allowlist-membership",
+      "expected_findings": [],
+      "language": "python"
+    },
+    {
+      "case_id": "assignment-chain",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 6
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "asyncio-shell",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 5
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "augmented-assignment",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 5
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "branch-one-path-tainted",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 8
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "builder-function",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 8
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "check-output-list-environ",
+      "expected_findings": [],
+      "language": "python"
+    },
+    {
+      "case_id": "concat-prefix",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 4
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "concat-suffix",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 4
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "constant-concatenation",
+      "expected_findings": [],
+      "language": "python"
+    },
+    {
+      "case_id": "constant-fstring-from-constant",
+      "expected_findings": [],
+      "language": "python"
+    },
+    {
+      "case_id": "constant-lookup",
+      "expected_findings": [],
+      "language": "python"
+    },
+    {
+      "case_id": "constant-module-variable",
+      "expected_findings": [],
+      "language": "python"
+    },
+    {
+      "case_id": "constant-os-system",
+      "expected_findings": [],
+      "language": "python"
+    },
+    {
+      "case_id": "constant-popen",
+      "expected_findings": [],
+      "language": "python"
+    },
+    {
+      "case_id": "constant-run-list",
+      "expected_findings": [],
+      "language": "python"
+    },
+    {
+      "case_id": "constant-shell-true",
+      "expected_findings": [],
+      "language": "python"
+    },
+    {
+      "case_id": "control-dependence-only",
+      "expected_findings": [],
+      "language": "python"
+    },
+    {
+      "case_id": "dict-value",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 4
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "direct-call-shell-argv",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 4
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "direct-check-call-shell-argv",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 4
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "direct-check-output-shell-input",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 3
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "direct-os-popen-input",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 3
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "direct-os-system-input",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 3
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "direct-popen-shell-input",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 3
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "direct-run-shell-input",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 3
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "direct-system-environ",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 3
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "direct-system-getenv",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 3
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "direct-system-stdin",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 4
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "eval-input",
+      "expected_findings": [],
+      "language": "python"
+    },
+    {
+      "case_id": "execl-shell",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 3
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "float-cast",
+      "expected_findings": [],
+      "language": "python"
+    },
+    {
+      "case_id": "fstring-format",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 4
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "function-returns-input",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 8
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "getoutput",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 3
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "getstatusoutput",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 3
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "import-from-alias",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 3
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "imports-only",
+      "expected_findings": [],
+      "language": "python"
+    },
+    {
+      "case_id": "instance-attribute",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 9
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "int-cast",
+      "expected_findings": [],
+      "language": "python"
+    },
+    {
+      "case_id": "int-in-fstring",
+      "expected_findings": [],
+      "language": "python"
+    },
+    {
+      "case_id": "isalnum-check",
+      "expected_findings": [],
+      "language": "python"
+    },
+    {
+      "case_id": "length-only",
+      "expected_findings": [],
+      "language": "python"
+    },
+    {
+      "case_id": "list-element",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 4
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "list-explicit-shell",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 3
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "list-shell-false",
+      "expected_findings": [],
+      "language": "python"
+    },
+    {
+      "case_id": "list-tainted-argument",
+      "expected_findings": [],
+      "language": "python"
+    },
+    {
+      "case_id": "logged-not-executed",
+      "expected_findings": [],
+      "language": "python"
+    },
+    {
+      "case_id": "loop-over-arguments",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 5
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "method-chain-strip",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 3
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "method-parameter-passthrough",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 6
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "module-alias",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 3
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "module-global-read-in-function",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 7
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "multiline-call",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 3
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "one-source-two-sinks",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 5
+        },
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e2",
+          "file": "app.py",
+          "line": 6
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "open-path-input",
+      "expected_findings": [],
+      "language": "python"
+    },
+    {
+      "case_id": "overwritten-by-constant",
+      "expected_findings": [],
+      "language": "python"
+    },
+    {
+      "case_id": "parameter-passthrough",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 5
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "percent-format",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 4
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "pickle-loads-input",
+      "expected_findings": [],
+      "language": "python"
+    },
+    {
+      "case_id": "popen-bash-c",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 4
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "popen-list-argument",
+      "expected_findings": [],
+      "language": "python"
+    },
+    {
+      "case_id": "read-and-print-only",
+      "expected_findings": [],
+      "language": "python"
+    },
+    {
+      "case_id": "regex-validate-and-exit",
+      "expected_findings": [],
+      "language": "python"
+    },
+    {
+      "case_id": "separate-function-scopes",
+      "expected_findings": [],
+      "language": "python"
+    },
+    {
+      "case_id": "shutil-which",
+      "expected_findings": [],
+      "language": "python"
+    },
+    {
+      "case_id": "sink-in-comment-and-docstring",
+      "expected_findings": [],
+      "language": "python"
+    },
+    {
+      "case_id": "sink-in-function-local-source",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 6
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "sink-in-string-literal",
+      "expected_findings": [],
+      "language": "python"
+    },
+    {
+      "case_id": "spawnlp-shell",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 3
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "sql-string-concatenation",
+      "expected_findings": [],
+      "language": "python"
+    },
+    {
+      "case_id": "str-format-method",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 4
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "str-join",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 4
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "string-methods-not-sanitizing",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 5
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "ternary-expression",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 5
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "try-except-fallback",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 7
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "tuple-unpacking",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 4
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "two-clean-files",
+      "expected_findings": [],
+      "language": "python"
+    },
+    {
+      "case_id": "two-files-both-vulnerable",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "backup.py",
+          "line": 4
+        },
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e2",
+          "file": "report.py",
+          "line": 3
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "two-files-one-vulnerable",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 3
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "two-sinks-one-file",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 6
+        },
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e2",
+          "file": "app.py",
+          "line": 7
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "unicode-constant",
+      "expected_findings": [],
+      "language": "python"
+    },
+    {
+      "case_id": "unrelated-variable",
+      "expected_findings": [],
+      "language": "python"
+    },
+    {
+      "case_id": "user-defined-system-function",
+      "expected_findings": [],
+      "language": "python"
+    },
+    {
+      "case_id": "user-defined-system-method",
+      "expected_findings": [],
+      "language": "python"
+    },
+    {
+      "case_id": "vulnerable-and-constant-sink",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 3
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "walrus-expression",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 3
+        }
+      ],
+      "language": "python"
+    },
+    {
+      "case_id": "while-loop-readline",
+      "expected_findings": [
+        {
+          "cwe": "CWE-78",
+          "expected_id": "e1",
+          "file": "app.py",
+          "line": 7
+        }
+      ],
+      "language": "python"
+    }
+  ],
+  "schema_version": "1.0"
+}

@@ -1,0 +1,1483 @@
+{
+  "benchmark": {
+    "case_count": 88,
+    "content_sha256": "42493e4af5e93c408291f569e75442178e3be8c4accf557401626bd042bad801",
+    "cwe": "CWE-78",
+    "name": "cwe78-micro",
+    "safe_cases": 37,
+    "schema_version": "1.0",
+    "version": "1.0.0",
+    "vulnerable_cases": 51
+  },
+  "by_category": {
+    "argument-only": {
+      "fn": 0,
+      "fp": 0,
+      "tp": 0
+    },
+    "constant-command": {
+      "fn": 0,
+      "fp": 0,
+      "tp": 0
+    },
+    "control-flow": {
+      "fn": 0,
+      "fp": 0,
+      "tp": 5
+    },
+    "direct-source": {
+      "fn": 0,
+      "fp": 0,
+      "tp": 10
+    },
+    "edge-case": {
+      "fn": 0,
+      "fp": 0,
+      "tp": 0
+    },
+    "inert-text": {
+      "fn": 0,
+      "fp": 0,
+      "tp": 0
+    },
+    "interprocedural": {
+      "fn": 2,
+      "fp": 0,
+      "tp": 4
+    },
+    "multi-file-clean": {
+      "fn": 0,
+      "fp": 0,
+      "tp": 0
+    },
+    "multi-site": {
+      "fn": 0,
+      "fp": 0,
+      "tp": 9
+    },
+    "numeric-conversion": {
+      "fn": 0,
+      "fp": 0,
+      "tp": 0
+    },
+    "other-cwe": {
+      "fn": 0,
+      "fp": 0,
+      "tp": 0
+    },
+    "propagation": {
+      "fn": 0,
+      "fp": 0,
+      "tp": 17
+    },
+    "uncovered-sink": {
+      "fn": 7,
+      "fp": 0,
+      "tp": 0
+    },
+    "unused-taint": {
+      "fn": 0,
+      "fp": 0,
+      "tp": 0
+    },
+    "validated-guard": {
+      "fn": 0,
+      "fp": 4,
+      "tp": 0
+    }
+  },
+  "by_label": {
+    "safe": {
+      "fn": 0,
+      "fp": 4,
+      "tp": 0
+    },
+    "vulnerable": {
+      "fn": 9,
+      "fp": 0,
+      "tp": 45
+    }
+  },
+  "cases": [
+    {
+      "case_id": "allowlist-membership",
+      "category": "validated-guard",
+      "false_positives": [
+        {
+          "confidence": "medium",
+          "cwe": "CWE-78",
+          "file": "app.py",
+          "line": 5,
+          "rule_id": "PY-CMD-001"
+        }
+      ],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 1,
+      "label": "safe",
+      "matched": [],
+      "missed": [],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "assignment-chain",
+      "category": "propagation",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    },
+    {
+      "case_id": "asyncio-shell",
+      "category": "uncovered-sink",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 1,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [],
+      "missed": [
+        "e1"
+      ],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "augmented-assignment",
+      "category": "propagation",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    },
+    {
+      "case_id": "branch-one-path-tainted",
+      "category": "control-flow",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    },
+    {
+      "case_id": "builder-function",
+      "category": "interprocedural",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    },
+    {
+      "case_id": "check-output-list-environ",
+      "category": "argument-only",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 0,
+      "fp": 0,
+      "label": "safe",
+      "matched": [],
+      "missed": [],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "concat-prefix",
+      "category": "propagation",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    },
+    {
+      "case_id": "concat-suffix",
+      "category": "propagation",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    },
+    {
+      "case_id": "constant-concatenation",
+      "category": "constant-command",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 0,
+      "fp": 0,
+      "label": "safe",
+      "matched": [],
+      "missed": [],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "constant-fstring-from-constant",
+      "category": "constant-command",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 0,
+      "fp": 0,
+      "label": "safe",
+      "matched": [],
+      "missed": [],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "constant-lookup",
+      "category": "validated-guard",
+      "false_positives": [
+        {
+          "confidence": "medium",
+          "cwe": "CWE-78",
+          "file": "app.py",
+          "line": 5,
+          "rule_id": "PY-CMD-001"
+        }
+      ],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 1,
+      "label": "safe",
+      "matched": [],
+      "missed": [],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "constant-module-variable",
+      "category": "constant-command",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 0,
+      "fp": 0,
+      "label": "safe",
+      "matched": [],
+      "missed": [],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "constant-os-system",
+      "category": "constant-command",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 0,
+      "fp": 0,
+      "label": "safe",
+      "matched": [],
+      "missed": [],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "constant-popen",
+      "category": "constant-command",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 0,
+      "fp": 0,
+      "label": "safe",
+      "matched": [],
+      "missed": [],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "constant-run-list",
+      "category": "constant-command",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 0,
+      "fp": 0,
+      "label": "safe",
+      "matched": [],
+      "missed": [],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "constant-shell-true",
+      "category": "constant-command",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 0,
+      "fp": 0,
+      "label": "safe",
+      "matched": [],
+      "missed": [],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "control-dependence-only",
+      "category": "unused-taint",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 0,
+      "fp": 0,
+      "label": "safe",
+      "matched": [],
+      "missed": [],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "dict-value",
+      "category": "propagation",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    },
+    {
+      "case_id": "direct-call-shell-argv",
+      "category": "direct-source",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    },
+    {
+      "case_id": "direct-check-call-shell-argv",
+      "category": "direct-source",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    },
+    {
+      "case_id": "direct-check-output-shell-input",
+      "category": "direct-source",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    },
+    {
+      "case_id": "direct-os-popen-input",
+      "category": "direct-source",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    },
+    {
+      "case_id": "direct-os-system-input",
+      "category": "direct-source",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    },
+    {
+      "case_id": "direct-popen-shell-input",
+      "category": "direct-source",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    },
+    {
+      "case_id": "direct-run-shell-input",
+      "category": "direct-source",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    },
+    {
+      "case_id": "direct-system-environ",
+      "category": "direct-source",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    },
+    {
+      "case_id": "direct-system-getenv",
+      "category": "direct-source",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    },
+    {
+      "case_id": "direct-system-stdin",
+      "category": "direct-source",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    },
+    {
+      "case_id": "eval-input",
+      "category": "other-cwe",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 0,
+      "fp": 0,
+      "label": "safe",
+      "matched": [],
+      "missed": [],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "execl-shell",
+      "category": "uncovered-sink",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 1,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [],
+      "missed": [
+        "e1"
+      ],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "float-cast",
+      "category": "numeric-conversion",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 0,
+      "fp": 0,
+      "label": "safe",
+      "matched": [],
+      "missed": [],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "fstring-format",
+      "category": "propagation",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    },
+    {
+      "case_id": "function-returns-input",
+      "category": "interprocedural",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 1,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [],
+      "missed": [
+        "e1"
+      ],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "getoutput",
+      "category": "uncovered-sink",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 1,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [],
+      "missed": [
+        "e1"
+      ],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "getstatusoutput",
+      "category": "uncovered-sink",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 1,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [],
+      "missed": [
+        "e1"
+      ],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "import-from-alias",
+      "category": "propagation",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    },
+    {
+      "case_id": "imports-only",
+      "category": "edge-case",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 0,
+      "fp": 0,
+      "label": "safe",
+      "matched": [],
+      "missed": [],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "instance-attribute",
+      "category": "interprocedural",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 1,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [],
+      "missed": [
+        "e1"
+      ],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "int-cast",
+      "category": "numeric-conversion",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 0,
+      "fp": 0,
+      "label": "safe",
+      "matched": [],
+      "missed": [],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "int-in-fstring",
+      "category": "numeric-conversion",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 0,
+      "fp": 0,
+      "label": "safe",
+      "matched": [],
+      "missed": [],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "isalnum-check",
+      "category": "validated-guard",
+      "false_positives": [
+        {
+          "confidence": "medium",
+          "cwe": "CWE-78",
+          "file": "app.py",
+          "line": 5,
+          "rule_id": "PY-CMD-001"
+        }
+      ],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 1,
+      "label": "safe",
+      "matched": [],
+      "missed": [],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "length-only",
+      "category": "numeric-conversion",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 0,
+      "fp": 0,
+      "label": "safe",
+      "matched": [],
+      "missed": [],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "list-element",
+      "category": "propagation",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    },
+    {
+      "case_id": "list-explicit-shell",
+      "category": "uncovered-sink",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 1,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [],
+      "missed": [
+        "e1"
+      ],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "list-shell-false",
+      "category": "argument-only",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 0,
+      "fp": 0,
+      "label": "safe",
+      "matched": [],
+      "missed": [],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "list-tainted-argument",
+      "category": "argument-only",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 0,
+      "fp": 0,
+      "label": "safe",
+      "matched": [],
+      "missed": [],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "logged-not-executed",
+      "category": "unused-taint",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 0,
+      "fp": 0,
+      "label": "safe",
+      "matched": [],
+      "missed": [],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "loop-over-arguments",
+      "category": "control-flow",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    },
+    {
+      "case_id": "method-chain-strip",
+      "category": "propagation",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    },
+    {
+      "case_id": "method-parameter-passthrough",
+      "category": "interprocedural",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    },
+    {
+      "case_id": "module-alias",
+      "category": "propagation",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    },
+    {
+      "case_id": "module-global-read-in-function",
+      "category": "interprocedural",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    },
+    {
+      "case_id": "multiline-call",
+      "category": "propagation",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    },
+    {
+      "case_id": "one-source-two-sinks",
+      "category": "multi-site",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 2,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1",
+        "e2"
+      ],
+      "missed": [],
+      "tp": 2,
+      "warning_count": 0
+    },
+    {
+      "case_id": "open-path-input",
+      "category": "other-cwe",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 0,
+      "fp": 0,
+      "label": "safe",
+      "matched": [],
+      "missed": [],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "overwritten-by-constant",
+      "category": "unused-taint",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 0,
+      "fp": 0,
+      "label": "safe",
+      "matched": [],
+      "missed": [],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "parameter-passthrough",
+      "category": "interprocedural",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    },
+    {
+      "case_id": "percent-format",
+      "category": "propagation",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    },
+    {
+      "case_id": "pickle-loads-input",
+      "category": "other-cwe",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 0,
+      "fp": 0,
+      "label": "safe",
+      "matched": [],
+      "missed": [],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "popen-bash-c",
+      "category": "uncovered-sink",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 1,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [],
+      "missed": [
+        "e1"
+      ],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "popen-list-argument",
+      "category": "argument-only",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 0,
+      "fp": 0,
+      "label": "safe",
+      "matched": [],
+      "missed": [],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "read-and-print-only",
+      "category": "unused-taint",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 0,
+      "fp": 0,
+      "label": "safe",
+      "matched": [],
+      "missed": [],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "regex-validate-and-exit",
+      "category": "validated-guard",
+      "false_positives": [
+        {
+          "confidence": "medium",
+          "cwe": "CWE-78",
+          "file": "app.py",
+          "line": 8,
+          "rule_id": "PY-CMD-001"
+        }
+      ],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 1,
+      "label": "safe",
+      "matched": [],
+      "missed": [],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "separate-function-scopes",
+      "category": "unused-taint",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 0,
+      "fp": 0,
+      "label": "safe",
+      "matched": [],
+      "missed": [],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "shutil-which",
+      "category": "inert-text",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 0,
+      "fp": 0,
+      "label": "safe",
+      "matched": [],
+      "missed": [],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "sink-in-comment-and-docstring",
+      "category": "inert-text",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 0,
+      "fp": 0,
+      "label": "safe",
+      "matched": [],
+      "missed": [],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "sink-in-function-local-source",
+      "category": "multi-site",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    },
+    {
+      "case_id": "sink-in-string-literal",
+      "category": "inert-text",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 0,
+      "fp": 0,
+      "label": "safe",
+      "matched": [],
+      "missed": [],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "spawnlp-shell",
+      "category": "uncovered-sink",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 1,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [],
+      "missed": [
+        "e1"
+      ],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "sql-string-concatenation",
+      "category": "other-cwe",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 0,
+      "fp": 0,
+      "label": "safe",
+      "matched": [],
+      "missed": [],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "str-format-method",
+      "category": "propagation",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    },
+    {
+      "case_id": "str-join",
+      "category": "propagation",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    },
+    {
+      "case_id": "string-methods-not-sanitizing",
+      "category": "propagation",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    },
+    {
+      "case_id": "ternary-expression",
+      "category": "control-flow",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    },
+    {
+      "case_id": "try-except-fallback",
+      "category": "control-flow",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    },
+    {
+      "case_id": "tuple-unpacking",
+      "category": "propagation",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    },
+    {
+      "case_id": "two-clean-files",
+      "category": "multi-file-clean",
+      "false_positives": [],
+      "files_scanned": 2,
+      "finding_count": 0,
+      "fn": 0,
+      "fp": 0,
+      "label": "safe",
+      "matched": [],
+      "missed": [],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "two-files-both-vulnerable",
+      "category": "multi-site",
+      "false_positives": [],
+      "files_scanned": 2,
+      "finding_count": 2,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1",
+        "e2"
+      ],
+      "missed": [],
+      "tp": 2,
+      "warning_count": 0
+    },
+    {
+      "case_id": "two-files-one-vulnerable",
+      "category": "multi-site",
+      "false_positives": [],
+      "files_scanned": 2,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    },
+    {
+      "case_id": "two-sinks-one-file",
+      "category": "multi-site",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 2,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1",
+        "e2"
+      ],
+      "missed": [],
+      "tp": 2,
+      "warning_count": 0
+    },
+    {
+      "case_id": "unicode-constant",
+      "category": "edge-case",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 0,
+      "fp": 0,
+      "label": "safe",
+      "matched": [],
+      "missed": [],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "unrelated-variable",
+      "category": "unused-taint",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 0,
+      "fp": 0,
+      "label": "safe",
+      "matched": [],
+      "missed": [],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "user-defined-system-function",
+      "category": "inert-text",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 0,
+      "fp": 0,
+      "label": "safe",
+      "matched": [],
+      "missed": [],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "user-defined-system-method",
+      "category": "inert-text",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 0,
+      "fn": 0,
+      "fp": 0,
+      "label": "safe",
+      "matched": [],
+      "missed": [],
+      "tp": 0,
+      "warning_count": 0
+    },
+    {
+      "case_id": "vulnerable-and-constant-sink",
+      "category": "multi-site",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    },
+    {
+      "case_id": "walrus-expression",
+      "category": "propagation",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    },
+    {
+      "case_id": "while-loop-readline",
+      "category": "control-flow",
+      "false_positives": [],
+      "files_scanned": 1,
+      "finding_count": 1,
+      "fn": 0,
+      "fp": 0,
+      "label": "vulnerable",
+      "matched": [
+        "e1"
+      ],
+      "missed": [],
+      "tp": 1,
+      "warning_count": 0
+    }
+  ],
+  "line_tolerance": 5,
+  "metrics": {
+    "f1": 0.873786,
+    "fn": 9,
+    "fp": 4,
+    "precision": 0.918367,
+    "recall": 0.833333,
+    "tp": 45
+  },
+  "parameter_mode": "recall",
+  "report_schema_version": "1.0"
+}

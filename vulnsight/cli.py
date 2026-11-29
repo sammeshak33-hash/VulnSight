@@ -1,4 +1,4 @@
-"""Command-line interface: ``vulnsight scan PATH``.
+"""Command-line interface: ``vulnsight scan PATH`` and ``vulnsight eval``.
 
 This module only parses arguments, calls ``ScanEngine``, renders the result and
 sets the exit code. It contains no scanning logic.
@@ -11,6 +11,11 @@ Exit codes:
 * 3: the scan is partial (some files could not be analysed).
 * 4: the scan failed, the report could not be written, or VulnSight hit an
   internal error.
+
+``eval`` uses 0 for a finished evaluation, 2 for a usage error and 4 for an
+invalid dataset, a scan that was not complete, a write error or an internal
+error. It does not use 1 or 3: findings are the subject of an evaluation, not a
+verdict on it.
 """
 
 import argparse
@@ -19,6 +24,15 @@ import secrets
 import sys
 
 from vulnsight.engine import ScanEngine, discover_files, installed_version
+from vulnsight.eval.dataset import (
+    DEFAULT_BENCHMARK,
+    DatasetError,
+    builtin_path,
+    dataset_files,
+    load_dataset,
+)
+from vulnsight.eval.report import report_json, report_text
+from vulnsight.eval.runner import BenchmarkRunError, run_benchmark
 from vulnsight.scan_result import IssueLevel, ScanStatus
 from vulnsight.scanner.policy import ParameterMode
 
@@ -72,6 +86,47 @@ def build_parser():
         help="report format (default: text)",
     )
     scan.add_argument(
+        "-o",
+        "--output",
+        metavar="FILE",
+        help="write the report to FILE instead of standard output",
+    )
+
+    evaluation = commands.add_parser(
+        "eval",
+        help="score the scanner on a benchmark",
+        description=(
+            "Scan every case of a benchmark with the normal scan engine and "
+            "report precision, recall and F1. The benchmark source is only "
+            "parsed, never run. A scan that is failed or partial stops the "
+            "evaluation."
+        ),
+    )
+    source = evaluation.add_mutually_exclusive_group()
+    source.add_argument(
+        "--benchmark",
+        metavar="NAME",
+        default=None,
+        help=f"a built-in benchmark (default: {DEFAULT_BENCHMARK})",
+    )
+    source.add_argument(
+        "--benchmark-path",
+        metavar="DIR",
+        help="a benchmark directory (manifest.json, benchmark.json, cases/)",
+    )
+    evaluation.add_argument(
+        "--parameter-mode",
+        choices=[mode.value for mode in ParameterMode],
+        default=ParameterMode.STRICT.value,
+        help="strict (default) or recall (experimental); recorded in the report",
+    )
+    evaluation.add_argument(
+        "--format",
+        choices=("text", "json"),
+        default="text",
+        help="report format (default: text)",
+    )
+    evaluation.add_argument(
         "-o",
         "--output",
         metavar="FILE",
@@ -312,6 +367,47 @@ def main(argv=None):
 
     _prepare_streams()
 
+    if arguments.command == "eval":
+        return _main_eval(parser, arguments)
+
+    return _main_scan(parser, arguments)
+
+
+def _deliver(text, output):
+    """Write ``text`` to standard output or to the file ``output``.
+
+    Returns None when delivered, otherwise the exit code to use.
+    """
+
+    if output is None:
+        try:
+            sys.stdout.write(text)
+            sys.stdout.flush()
+        except OSError as error:
+            _error(f"cannot write report to standard output: {error.strerror}")
+
+            return EXIT_FAILED
+        except Exception as error:
+            return _internal_error(error)
+    else:
+        try:
+            _write_report(output, text)
+        except OSError as error:
+            _error(
+                f"cannot write report to '{output}': "
+                f"{error.strerror or type(error).__name__}"
+            )
+
+            return EXIT_FAILED
+        except Exception as error:
+            return _internal_error(error)
+
+        print(f"Report written to {output}", file=sys.stderr)
+
+    return None
+
+
+def _main_scan(parser, arguments):
     if not arguments.path or "\x00" in arguments.path:
         return _usage_error(parser, "PATH must be a non-empty path")
 
@@ -337,32 +433,76 @@ def main(argv=None):
     except Exception as error:
         return _internal_error(error)
 
-    if arguments.output is None:
+    failure = _deliver(text, arguments.output)
+
+    return exit_code(result) if failure is None else failure
+
+
+def _main_eval(parser, arguments):
+    if arguments.benchmark_path is not None:
+        if not arguments.benchmark_path or "\x00" in arguments.benchmark_path:
+            return _usage_error(parser, "--benchmark-path must be a non-empty path")
+
+        root = arguments.benchmark_path
+    else:
+        name = arguments.benchmark or DEFAULT_BENCHMARK
+
         try:
-            sys.stdout.write(text)
-            sys.stdout.flush()
-        except OSError as error:
-            _error(f"cannot write report to standard output: {error.strerror}")
+            root = builtin_path(name)
+        except DatasetError as error:
+            return _usage_error(parser, str(error))
+        except Exception as error:
+            return _internal_error(error)
+
+    if arguments.output is not None:
+        if not arguments.output or "\x00" in arguments.output:
+            return _usage_error(parser, "--output must be a non-empty path")
+
+        try:
+            clash = next(
+                (p for p in dataset_files(root) if _identical(arguments.output, p)),
+                None,
+            )
+        except DatasetError as error:
+            _error(f"cannot check the benchmark files: {error}")
 
             return EXIT_FAILED
         except Exception as error:
             return _internal_error(error)
-    else:
-        try:
-            _write_report(arguments.output, text)
-        except OSError as error:
-            _error(
-                f"cannot write report to '{arguments.output}': "
-                f"{error.strerror or type(error).__name__}"
+
+        if clash is not None:
+            return _usage_error(
+                parser, f"--output would overwrite a benchmark file: {clash}"
             )
 
-            return EXIT_FAILED
-        except Exception as error:
-            return _internal_error(error)
+    try:
+        dataset = load_dataset(root)
+    except DatasetError as error:
+        _error(f"invalid benchmark: {error}")
 
-        print(f"Report written to {arguments.output}", file=sys.stderr)
+        return EXIT_FAILED
+    except Exception as error:
+        return _internal_error(error)
 
-    return exit_code(result)
+    try:
+        run = run_benchmark(
+            dataset, parameter_mode=ParameterMode(arguments.parameter_mode)
+        )
+    except BenchmarkRunError as error:
+        _error(f"evaluation stopped: {error}")
+
+        return EXIT_FAILED
+    except Exception as error:
+        return _internal_error(error)
+
+    try:
+        text = report_json(run) if arguments.format == "json" else report_text(run)
+    except Exception as error:
+        return _internal_error(error)
+
+    failure = _deliver(text, arguments.output)
+
+    return EXIT_CLEAN if failure is None else failure
 
 
 def _render(result, report_format):

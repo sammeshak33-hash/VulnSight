@@ -31,8 +31,9 @@ Can a machine-learning verification layer reduce the false-positive alerts of st
 | Parameter modes (strict and recall) | Done (M1.3) |
 | Scan engine and `vulnsight scan` command | Done (M1.4). See [docs/scanning.md](docs/scanning.md) |
 | Evaluation foundation (benchmark models, matching, precision, recall and F1) | Done (M2.1). See [docs/evaluation.md](docs/evaluation.md) |
-| Local demonstration dashboard | Implemented; review complete, pending PR (M2.1a). A demonstration of the existing scanner, not an evaluation dependency. See [docs/dashboard.md](docs/dashboard.md) |
-| Benchmark dataset, evaluation command, Bandit and Semgrep baselines | Planned (M2.2, M2.3) |
+| Local demonstration dashboard | Done (M2.1a, PR #9). A demonstration of the existing scanner, not an evaluation dependency. See [docs/dashboard.md](docs/dashboard.md) |
+| CWE-78 micro-benchmark (88 cases) and `vulnsight eval` command | Implemented, awaiting review (M2.2). See [docs/evaluation.md](docs/evaluation.md) |
+| Bandit and Semgrep baselines | Planned (M2.3) |
 | Datasets, ML verification | Planned (M3 to M5) |
 | C/C++, severity, explanations, fix verification | Planned (M6 to M8) |
 
@@ -48,6 +49,17 @@ python -m vulnsight scan path\to\file.py
 ```
 
 `--parameter-mode strict` (the default) treats function parameters as clean. `recall` is experimental: it treats the parameters of module-level functions and class methods as untrusted and reports those findings with low confidence. Exit codes: 0 no findings, 1 findings, 2 usage error, 3 partial scan, 4 failed scan. The full command-line and engine reference is in [docs/scanning.md](docs/scanning.md).
+
+### Evaluation (M2.2)
+
+Score the scanner on the built-in CWE-78 micro-benchmark:
+
+```powershell
+vulnsight eval
+vulnsight eval --parameter-mode recall --format json --output eval.json
+```
+
+The default mode is `strict`; the mode is recorded in the report. A scan that fails or is partial stops the evaluation. Methodology, case taxonomy, limitations and baseline results are in [docs/evaluation.md](docs/evaluation.md).
 
 ### Local dashboard (M2.1a)
 
