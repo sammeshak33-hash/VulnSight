@@ -30,6 +30,8 @@ addopts = "-ra"
 [tool.ruff]
 line-length = 88
 target-version = "py313"
+# Benchmark fixtures are test subjects with exact line numbers; never reformat.
+extend-exclude = ["vulnsight/eval/data"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B"]
@@ -37,3 +39,4 @@ select = ["E", "F", "I", "B"]
 [tool.setuptools.package-data]
 "vulnsight.cwe" = ["catalog.json"]
 "vulnsight.ui" = ["static/*"]
+"vulnsight.eval" = ["data/*/*.json", "data/*/cases/*/*.py"]
